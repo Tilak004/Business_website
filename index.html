@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shastri Financial Services | Mutual Fund Distribution & Wealth Management</title>
+  <title>Mutual Fund Distributor in India | Shastri Financial Services</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <meta name="description" content="Independent, AMFI-registered Mutual Fund Distributor helping individuals and families grow wealth through goal-based investing. ARN-346031. Book a free consultation." />
+  <meta name="description" content="AMFI-registered Mutual Fund Distributor (ARN-346031) helping families across India with SIP planning and goal-based investing. Book a free consultation." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shastri Financial Services | Wealth Management" />
-  <meta property="og:description" content="Goal-based wealth management for individuals and families. AMFI-registered MFD (ARN-346031). Free consultation, no commitment." />
-  <meta property="og:image" content="picture.png" />
+  <meta property="og:title" content="Mutual Fund Distributor in India | Shastri Financial Services" />
+  <meta property="og:description" content="AMFI-registered Mutual Fund Distributor (ARN-346031) helping families across India with SIP planning and goal-based investing. Book a free consultation." />
+  <meta property="og:image" content="https://shastriwealth.in/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shastri Financial Services" />
-  <meta name="twitter:description" content="AMFI-registered Mutual Fund Distributor. Goal-based investing, SIP planning, portfolio management. Book a free consultation." />
+  <meta name="twitter:title" content="Mutual Fund Distributor in India | Shastri Financial Services" />
+  <meta name="twitter:description" content="AMFI-registered Mutual Fund Distributor (ARN-346031) helping families across India with SIP planning and goal-based investing. Book a free consultation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -47,6 +47,8 @@
       },
       "founder": {
         "@type": "Person",
+        "@id": "https://shastriwealth.in/about.html#tilak",
+        "url": "https://shastriwealth.in/about.html",
         "name": "Tilak Chandra Shastri",
         "jobTitle": "AMFI-registered Mutual Fund Distributor"
       },
@@ -147,7 +149,7 @@
 <nav id="navbar">
   <div class="container">
     <div class="nav-inner">
-      <a href="#hero" class="nav-brand"><img src="logo.png" alt="Shastri Financial Services" class="nav-logo" /></a>
+      <a href="#hero" class="nav-brand"><img src="logo-nav.webp" alt="Shastri Financial Services" class="nav-logo" width="406" height="138" /></a>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#offerings">Services</a></li>
@@ -156,9 +158,9 @@
         <li><a href="research.html">Research</a></li>
       </ul>
       <a href="#contact" class="nav-cta">Book a Call</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -184,7 +186,7 @@
         </h1>
         <p class="hero-tagline">"Wealth built on trust, one SIP at a time."</p>
         <p class="hero-desc">
-          Independent, goal-based wealth management for individuals and families.
+          Goal-based mutual fund investing and SIP planning for individuals and families across India.
         </p>
         <div class="hero-ctas">
           <a href="#contact" class="btn-primary">
@@ -262,10 +264,11 @@
           I take the time to understand where you are, where you want to go,
           and then build a practical, personalised investment roadmap to get you there.
         </p>
+        <p><a href="about.html" class="article-back">More about Tilak Chandra Shastri &rarr;</a></p>
       </div>
       <div class="about-visual fade-in">
         <div class="about-photo-wrap">
-          <img src="picture.png" alt="Tilak Chandra Shastri, AMFI Registered MFD" class="about-photo" />
+          <img src="picture.webp" alt="Tilak Chandra Shastri, AMFI-registered Mutual Fund Distributor" class="about-photo" width="900" height="1200" loading="lazy" />
         </div>
       </div>
     </div>
@@ -755,7 +758,9 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul class="footer-links">
-          <li><a href="#about">About</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
           <li><a href="#offerings">Services</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="privacy.html">Privacy</a></li>
@@ -816,13 +821,13 @@
   const mobileMenu = document.getElementById('mobileMenu');
   hamburger.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open); hamburger.setAttribute('aria-expanded', open);
     document.body.style.overflow = open ? 'hidden' : '';
   });
   document.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
-      hamburger.classList.remove('open');
+      hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     });
   });

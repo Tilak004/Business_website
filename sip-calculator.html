@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIP Calculator: Monthly Investment Growth in Rupees</title>
+  <meta name="description" content="Free SIP calculator with worked tables from ₹500 to ₹10,000 a month over 5 to 20 years, plus the SIP formula explained. Illustrative only, not guaranteed." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .calc-hero { padding: 132px 0 0; text-align: center; background: linear-gradient(180deg,#FFFFFF 0%,#F4F7FB 100%); }
+    .calc-hero .section-label { color: var(--gold); }
+    .calc-hero h1 { font-family: var(--serif); font-size: clamp(2rem,4vw,2.9rem); color: var(--ink); line-height:1.15; margin-bottom:14px; letter-spacing:-0.01em; }
+    .calc-hero p { color: var(--body); max-width: 580px; margin: 0 auto; line-height:1.7; }
+    #calculators { padding: 56px 0 90px; background: var(--bg-alt); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 76px; align-items: start; }
+    .calc-single { grid-template-columns: minmax(0,620px); justify-content: center; }
+    .calc-card { background:#fff; border:1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 34px 32px; position: relative; overflow: hidden; }
+    .calc-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg,var(--gold),var(--gold2)); }
+    .calc-card-head { margin-bottom: 26px; }
+    .calc-card-head .section-label { margin-bottom: 6px; }
+    .calc-card-head h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); line-height:1.2; }
+    .calc-card-head .calc-card-sub { font-size: 0.9rem; color: var(--body); margin-top: 6px; line-height:1.6; }
+    .calc-card-sub a { color: var(--gold); font-weight: 600; }
+    .calc-card .sip-controls { gap: 22px; margin-bottom: 30px; }
+    .calc-card .sip-result { background: none; border: none; box-shadow: none; padding: 0; }
+    .calc-card .sip-result::before { display: none; }
+    .calc-card .sip-result-value { margin-bottom: 24px; }
+    @media (max-width: 860px) { .calc-grid, .calc-single { grid-template-columns: minmax(0,1fr); gap: 32px; } }
+    .wa-result { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin:-4px 0 14px; padding:12px; font-size:0.88rem; font-weight:600; color:#128C4B; background:rgba(37,211,102,0.10); border:1px solid rgba(37,211,102,0.35); border-radius:8px; text-decoration:none; cursor:pointer; transition:background var(--transition); }
+    .wa-result:hover { background:rgba(37,211,102,0.18); }
+    .wa-result svg { flex-shrink:0; }
+  </style>
+  <link rel="canonical" href="https://shastriwealth.in/sip-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shastri Financial Services" />
+  <meta property="og:title" content="SIP Calculator: Monthly Investment Growth in Rupees" />
+  <meta property="og:description" content="Free SIP calculator with worked tables from ₹500 to ₹10,000 a month over 5 to 20 years, plus the SIP formula explained. Illustrative only, not guaranteed." />
+  <meta property="og:image" content="https://shastriwealth.in/logo.png" />
+  <meta property="og:url" content="https://shastriwealth.in/sip-calculator.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SIP Calculator",
+  "url": "https://shastriwealth.in/sip-calculator.html",
+  "description": "Free SIP calculator with worked tables from \u20b9500 to \u20b910,000 a month over 5 to 20 years, plus the SIP formula explained. Illustrative only, not guaranteed.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en-IN",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@id": "https://shastriwealth.in/#org"
+  }
+}
+</script>
+</head>
+<body>
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html#hero" class="nav-brand"><img src="logo-nav.webp" alt="Shastri Financial Services" class="nav-logo" width="406" height="138" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#offerings">Services</a></li>
+        <li><a href="calculators.html">Calculators</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="research.html">Research</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta">Book a Call</a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about" class="mobile-link">About</a>
+  <a href="index.html#offerings" class="mobile-link">Services</a>
+  <a href="calculators.html" class="mobile-link">Calculators</a>
+  <a href="learn.html" class="mobile-link">Learn</a>
+  <a href="research.html" class="mobile-link">Research</a>
+  <a href="index.html#contact" class="mobile-link">Book a Call</a>
+</div>
+
+<!-- Page header -->
+<section class="calc-hero">
+  <div class="container">
+    <p class="section-label">Free Tools</p>
+    <h1>SIP Calculator</h1>
+    <p>See what a fixed monthly investment could grow to, with worked examples and the formula behind it.</p>
+  </div>
+</section>
+
+<section id="calculators">
+  <div class="container">
+    <div class="calc-grid calc-single">
+      <div class="calc-card fade-in">
+        <div class="calc-card-head">
+          <p class="section-label">Grow a SIP</p>
+          <h2>SIP Returns Calculator</h2>
+          <p class="calc-card-sub">See how small, disciplined monthly investments compound into wealth over time.</p>
+        </div>
+        <div class="sip-controls">
+          <div class="sip-control-group"><label for="sipAmount">Monthly SIP Amount <span id="sipAmountVal">₹5,000</span></label><input type="range" id="sipAmount" min="500" max="100000" step="500" value="5000" /></div>
+          <div class="sip-control-group"><label for="sipYears">Investment Period <span id="sipYearsVal">10 Years</span></label><input type="range" id="sipYears" min="1" max="30" step="1" value="10" /></div>
+          <div class="sip-control-group"><label for="sipReturn">Expected Annual Return <span id="sipReturnVal">12%</span></label><input type="range" id="sipReturn" min="6" max="20" step="0.5" value="12" /></div>
+        </div>
+        <div class="sip-result">
+          <div class="sip-result-label">Total Corpus at Maturity</div>
+          <div class="sip-result-value" id="sipCorpus">₹11.62 L</div>
+          <div class="sip-donut-wrap">
+            <div class="sip-donut">
+              <svg width="130" height="130" viewBox="0 0 130 130">
+                <circle cx="65" cy="65" r="52" fill="none" stroke="#EBF0F7" stroke-width="18"/>
+                <circle id="sipRingInvested" class="sip-donut-ring" cx="65" cy="65" r="52" fill="none" stroke="#1B3157" stroke-width="18" stroke-linecap="butt" stroke-dasharray="0 327"/>
+                <circle id="sipRingReturns" class="sip-donut-ring" cx="65" cy="65" r="52" fill="none" stroke="#C9A84C" stroke-width="18" stroke-linecap="butt" stroke-dasharray="0 327" stroke-dashoffset="0"/>
+              </svg>
+              <div class="sip-donut-center">
+                <div class="sip-donut-mult" id="sipMultiple">1.9x</div>
+                <div class="sip-donut-multlabel">Growth</div>
+              </div>
+            </div>
+            <div class="sip-legend">
+              <div class="sip-legend-item">
+                <div class="sip-legend-top"><span class="sip-legend-dot" style="background:#1B3157;"></span>Amount Invested</div>
+                <div class="sip-legend-val" id="sipInvested">₹6.00 L</div>
+              </div>
+              <div class="sip-legend-item">
+                <div class="sip-legend-top"><span class="sip-legend-dot" style="background:#C9A84C;"></span>Wealth Gained</div>
+                <div class="sip-legend-val" id="sipGains">₹5.62 L</div>
+              </div>
+            </div>
+          </div>
+          <a href="index.html#contact" class="btn-primary" style="width:100%; justify-content:center; margin-bottom:16px;">Start Investing Now</a>
+          <p class="sip-note">Assumes monthly compounding. Not a guarantee of returns. Mutual Fund investments are subject to market risks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="article-body">
+  <div class="container">
+        <h2>How much could a monthly SIP grow to?</h2>
+        <p>This table assumes a constant 12% a year purely to show the arithmetic. Real markets do not deliver a steady rate.</p>
+        <div class="article-table-wrap"><table class="article-table">
+          <thead><tr><th scope="col">SIP amount</th><th scope="col">5 years</th><th scope="col">10 years</th><th scope="col">15 years</th><th scope="col">20 years</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">&#8377;500 a month</th><td>&#8377;41,243</td><td>&#8377;1.16 lakh</td><td>&#8377;2.52 lakh</td><td>&#8377;5.00 lakh</td></tr>
+            <tr><th scope="row">&#8377;1,000 a month</th><td>&#8377;82,486</td><td>&#8377;2.32 lakh</td><td>&#8377;5.05 lakh</td><td>&#8377;9.99 lakh</td></tr>
+            <tr><th scope="row">&#8377;2,000 a month</th><td>&#8377;1.65 lakh</td><td>&#8377;4.65 lakh</td><td>&#8377;10.09 lakh</td><td>&#8377;19.98 lakh</td></tr>
+            <tr><th scope="row">&#8377;3,000 a month</th><td>&#8377;2.47 lakh</td><td>&#8377;6.97 lakh</td><td>&#8377;15.14 lakh</td><td>&#8377;29.97 lakh</td></tr>
+            <tr><th scope="row">&#8377;5,000 a month</th><td>&#8377;4.12 lakh</td><td>&#8377;11.62 lakh</td><td>&#8377;25.23 lakh</td><td>&#8377;49.96 lakh</td></tr>
+            <tr><th scope="row">&#8377;10,000 a month</th><td>&#8377;8.25 lakh</td><td>&#8377;23.23 lakh</td><td>&#8377;50.46 lakh</td><td>&#8377;99.91 lakh</td></tr>
+          </tbody>
+        </table></div>
+        <h2>What if returns are lower?</h2>
+        <p>The assumed rate changes the answer a great deal, so it is sensible to test a cautious number too. Here is &#8377;5,000 a month for 15 years at different rates.</p>
+        <div class="article-table-wrap"><table class="article-table">
+          <thead><tr><th scope="col">Assumed return</th><th scope="col">You invest</th><th scope="col">Illustrative value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6% a year</th><td>&#8377;9.00 lakh</td><td>&#8377;14.61 lakh</td></tr>
+            <tr><th scope="row">8% a year</th><td>&#8377;9.00 lakh</td><td>&#8377;17.42 lakh</td></tr>
+            <tr><th scope="row">10% a year</th><td>&#8377;9.00 lakh</td><td>&#8377;20.90 lakh</td></tr>
+            <tr><th scope="row">12% a year</th><td>&#8377;9.00 lakh</td><td>&#8377;25.23 lakh</td></tr>
+          </tbody>
+        </table></div>
+        <h2>The SIP formula</h2>
+        <p><strong>FV = P &times; [((1 + r)<sup>n</sup> &minus; 1) &divide; r] &times; (1 + r)</strong></p>
+        <ul class="article-list">
+          <li><strong>P</strong> is the amount you invest each month.</li>
+          <li><strong>r</strong> is the monthly rate: the annual rate divided by 12, so 12% a year becomes 0.01.</li>
+          <li><strong>n</strong> is the number of monthly instalments.</li>
+        </ul>
+        <p>For example, &#8377;5,000 a month for 10 years is 120 instalments, or &#8377;6.00 lakh invested. At an assumed 12% a year, the formula gives about &#8377;11.62 lakh.</p>
+        <h2>Common questions</h2>
+        <h3>Is the SIP calculator result guaranteed?</h3>
+        <p>No. It is arithmetic based on the rate you choose. Mutual fund returns are linked to the market, and the actual result can be higher or lower.</p>
+        <h3>Why do other calculators show a slightly different number?</h3>
+        <p>Some convert the annual rate to a monthly one differently, or assume the instalment is paid at the end of the month. This one divides the annual rate by 12 and assumes payment at the start of each month.</p>
+        <h3>What is the minimum SIP amount?</h3>
+        <p>Many schemes accept a SIP from &#8377;500 a month. The minimum is set by each scheme.</p>
+        <p class="article-disclaimer">All figures are illustrations at an assumed constant rate. They are not a forecast or a promise of returns, and they do not account for tax, exit load or inflation. Actual returns vary and can be negative. Mutual Fund investments are subject to market risks; please read all scheme-related documents carefully.</p>
+        <div class="article-related">
+          <h3>Continue learning</h3>
+          <ul>
+            <li><a href="step-up-sip-calculator.html">Step-up SIP calculator: raise your SIP every year</a></li>
+            <li><a href="learn-first-sip.html">How to start your first SIP: a simple step-by-step</a></li>
+            <li><a href="learn-sip-vs-timing.html">SIP vs timing the market: what the data says</a></li>
+            <li><a href="calculators.html">All calculators, including lumpsum and goal planner</a></li>
+          </ul>
+        </div>
+  </div>
+</section>
+
+<!-- ─── WhatsApp FAB ───────────────────────────────────────────── -->
+<a href="https://wa.me/919481740319?text=Hi%20Tilak%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20financial%20services." class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Enquire now on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.004 2.667C8.639 2.667 2.667 8.638 2.667 16a13.254 13.254 0 001.779 6.63L2.667 29.333l6.88-1.753A13.298 13.298 0 0016.004 29.333C23.363 29.333 29.333 23.362 29.333 16c0-7.362-5.97-13.333-13.329-13.333zm0 24.32a11.04 11.04 0 01-5.617-1.534l-.402-.238-4.084 1.04 1.071-3.966-.262-.408A11.003 11.003 0 015 16c0-6.075 4.929-11.006 11.004-11.006S27.007 9.925 27.007 16c0 6.073-4.929 11.987-11.003 10.987zm6.024-8.236c-.33-.165-1.952-.964-2.254-1.073-.303-.11-.523-.165-.744.165-.22.329-.853 1.073-.046 1.292.22.055.44.11.632.165 1.073.33 2.232.027 2.949-.852.165-.22.055-.495-.537-.697z"/>
+    <path d="M21.344 19.617c-.33-.165-1.952-.963-2.254-1.073-.303-.11-.523-.165-.744.165-.22.33-.853 1.074-1.046 1.293-.192.22-.385.247-.715.083a9.006 9.006 0 01-2.657-1.64 9.95 9.95 0 01-1.84-2.29c-.192-.33-.02-.508.145-.672.148-.148.33-.385.494-.577.165-.193.22-.33.33-.55.11-.22.055-.412-.028-.577-.082-.165-.743-1.79-1.018-2.45-.268-.643-.54-.556-.743-.566-.193-.009-.413-.011-.632-.011-.22 0-.578.082-.88.412-.302.33-1.156 1.128-1.156 2.752s1.183 3.19 1.348 3.41c.165.22 2.327 3.554 5.641 4.986.789.34 1.403.543 1.882.695.79.25 1.51.215 2.079.13.634-.094 1.952-.798 2.228-1.569.275-.77.275-1.43.193-1.568-.083-.138-.303-.22-.632-.385z"/>
+  </svg>
+  <span class="whatsapp-fab-label">Enquire Now</span>
+</a>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col footer-col-brand">
+        <div class="footer-brand">Shastri <span>Financial</span> Services</div>
+        <div class="footer-arn">ARN-346031 &nbsp;|&nbsp; AMFI Registered Mutual Fund Distributor</div>
+        <p class="footer-about">
+          Helping families across India invest in mutual funds with discipline, clarity
+          and a long-term, goal-based approach.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
+          <li><a href="index.html#offerings">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <ul class="footer-contact">
+          <li><a href="mailto:shastritilak880@gmail.com">shastritilak880@gmail.com</a></li>
+          <li><a href="https://wa.me/919481740319" target="_blank" rel="noopener">+91 94817 40319</a></li>
+          <li>Call / WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-privacy" id="privacy">
+      <strong>Data Protection &amp; Privacy (DPDPA)</strong>
+      <p>
+        Shastri Financial Services acts as a Data Fiduciary under the Digital Personal Data
+        Protection Act, 2023. We collect personal data only with your consent and solely for
+        the stated purpose. Records are retained as required under SEBI / PMLA regulations and
+        are never sold or shared for marketing.
+      </p>
+      <p>
+        To correct or request erasure of your data, or to raise a grievance, contact our
+        Data Protection point of contact, <strong>Tilak Chandra Shastri</strong> &middot;
+        <a href="mailto:shastritilak880@gmail.com">shastritilak880@gmail.com</a> &middot;
+        <a href="https://wa.me/919481740319" target="_blank" rel="noopener">+91 94817 40319</a>.
+        We will acknowledge every request within 48 hours.
+      </p>
+    </div>
+
+    <p class="footer-disclaimer">
+      Mutual Fund investments are subject to market risks. Please read all scheme-related
+      documents carefully before investing. Past performance is not indicative of future
+      results. Shastri Financial Services is an AMFI-registered Mutual Fund Distributor
+      and does not provide guaranteed returns or assured income.
+    </p>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Shastri Financial Services. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open); hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+/* SIP Calculator with donut allocation chart */
+  (function() {
+    const amountEl  = document.getElementById('sipAmount');
+    const yearsEl   = document.getElementById('sipYears');
+    const returnEl  = document.getElementById('sipReturn');
+    const amountVal = document.getElementById('sipAmountVal');
+    const yearsVal  = document.getElementById('sipYearsVal');
+    const returnVal = document.getElementById('sipReturnVal');
+    const corpusEl  = document.getElementById('sipCorpus');
+    const investedEl= document.getElementById('sipInvested');
+    const gainsEl   = document.getElementById('sipGains');
+    const ringInv   = document.getElementById('sipRingInvested');
+    const ringRet   = document.getElementById('sipRingReturns');
+    const multEl    = document.getElementById('sipMultiple');
+    const CIRC = 2 * Math.PI * 52; /* ≈ 326.73 */
+
+    function fmt(n) {
+      if (n >= 1e7) return '₹' + (n/1e7).toFixed(2) + ' Cr';
+      if (n >= 1e5) return '₹' + (n/1e5).toFixed(2) + ' L';
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    function fillTrack(el) {
+      const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+      el.style.background = 'linear-gradient(90deg, var(--gold) ' + pct + '%, var(--line) ' + pct + '%)';
+    }
+
+    function calc() {
+      const P = parseInt(amountEl.value, 10);
+      const n = parseInt(yearsEl.value, 10) * 12;
+      const r = parseFloat(returnEl.value) / 100 / 12;
+      const invested = P * n;
+      const corpus = r === 0 ? invested : P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      const gains = corpus - invested;
+
+      amountVal.textContent = '₹' + P.toLocaleString('en-IN');
+      yearsVal.textContent  = yearsEl.value + (yearsEl.value == 1 ? ' Year' : ' Years');
+      returnVal.textContent = parseFloat(returnEl.value).toFixed(1) + '%';
+      corpusEl.textContent  = fmt(corpus);
+      investedEl.textContent= fmt(invested);
+      gainsEl.textContent   = fmt(gains);
+
+      const invLen = (invested / corpus) * CIRC;
+      const retLen = (gains / corpus) * CIRC;
+      ringInv.setAttribute('stroke-dasharray', invLen + ' ' + (CIRC - invLen));
+      ringRet.setAttribute('stroke-dasharray', retLen + ' ' + (CIRC - retLen));
+      ringRet.setAttribute('stroke-dashoffset', -invLen);
+      multEl.textContent = (corpus / invested).toFixed(1) + 'x';
+
+      [amountEl, yearsEl, returnEl].forEach(fillTrack);
+    }
+
+    [amountEl, yearsEl, returnEl].forEach(el => el.addEventListener('input', calc));
+    calc();
+  })();
+  /* WhatsApp this result, one-tap lead with the visitor's own numbers */
+  (function() {
+    const WA = '919481740319';
+    document.querySelectorAll('.calc-card .sip-result').forEach(res => {
+      const cta = res.querySelector('.btn-primary');
+      if (!cta) return;
+      const a = document.createElement('a');
+      a.className = 'wa-result';
+      a.href = '#';
+      a.innerHTML = '<svg width="17" height="17" viewBox="0 0 32 32" fill="#128C4B"><path d="M16 3C9 3 3.5 8.5 3.5 15.5c0 2.4.7 4.6 1.9 6.5L3.3 29l7.2-1.9c1.8 1 3.9 1.5 6 1.5 7 0 12.5-5.5 12.5-12.5S23 3 16 3zm0 22.6c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4a10.3 10.3 0 01-1.6-5.5C5.2 9.6 10 4.9 16 4.9S26.8 9.6 26.8 15.5 22 25.6 16 25.6z"/></svg> WhatsApp this result';
+      cta.insertAdjacentElement('afterend', a);
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const card = res.closest('.calc-card');
+        const title = (card.querySelector('.calc-card-head h2') || {}).textContent || 'calculator';
+        const inputs = [...card.querySelectorAll('.sip-control-group label')].map(l => l.textContent.replace(/\s+/g, ' ').trim()).join('\n');
+        const rLabel = (res.querySelector('.sip-result-label') || {}).textContent || '';
+        const rVal = (res.querySelector('.sip-result-value') || {}).textContent || '';
+        const msg = 'Hi Tilak, I used the ' + title.trim() + ' on your website.\n\n' + inputs + '\n\n' + rLabel.trim() + ': ' + rVal.trim() + '\n\nI would like to discuss this.';
+        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+      });
+    });
+  })();
+</script>
+</body>
+</html>

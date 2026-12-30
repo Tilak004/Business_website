@@ -4,6 +4,9 @@
 ## Core pages
 - Home: https://shastriwealth.in/
 - Financial calculators (SIP, goal planner, step-up SIP, lumpsum): https://shastriwealth.in/calculators.html
+- SIP calculator with worked examples: https://shastriwealth.in/sip-calculator.html
+- Step-up SIP calculator: https://shastriwealth.in/step-up-sip-calculator.html
+- About Tilak Chandra Shastri: https://shastriwealth.in/about.html
 - Learn (investor education hub, 19 articles): https://shastriwealth.in/learn.html
 - Research (personal quant / systematic-investing study): https://shastriwealth.in/research.html
 - Privacy policy: https://shastriwealth.in/privacy.html
@@ -11,7 +14,7 @@
 ## Learn articles
 - What is the stock market and how it works: https://shastriwealth.in/learn-stock-market.html
 - How mutual funds work: https://shastriwealth.in/learn-how-mutual-funds-work.html
-- Nifty and Sensex: what indices mean: https://shastriwealth.in/learn-indices.html
+- Sensex vs Nifty, the difference and what indices mean: https://shastriwealth.in/learn-indices.html
 - How to start your first SIP: https://shastriwealth.in/learn-first-sip.html
 - Why saving comes before investing: https://shastriwealth.in/learn-save-first.html
 - How to be wealthy, not just look wealthy: https://shastriwealth.in/learn-be-wealthy.html

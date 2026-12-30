@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learn: Investing &amp; Markets | Shastri Financial Services</title>
-  <meta name="description" content="Plain-language investor education from Shastri Financial Services (ARN-346031): the stock market, mutual funds, SIPs, costs, risk, compounding, valuation, taxation and smart money habits. Educational only." />
+  <title>Learn Investing: Simple Guides for Indian Investors</title>
+  <meta name="description" content="Plain-language guides for Indian investors: the stock market, Nifty and Sensex, mutual funds, SIPs, risk, compounding and tax saving. No jargon, no tips." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,8 +38,8 @@
   <link rel="canonical" href="https://shastriwealth.in/learn.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Shastri Financial Services" />
-  <meta property="og:title" content="Learn: Investing &amp; Markets | Shastri Financial Services" />
-  <meta property="og:description" content="Plain-language investor education from Shastri Financial Services (ARN-346031): the stock market, mutual funds, SIPs, costs, risk, compounding, valuation, taxation and smart money habits. Educational only." />
+  <meta property="og:title" content="Learn Investing: Simple Guides for Indian Investors" />
+  <meta property="og:description" content="Plain-language guides for Indian investors: the stock market, Nifty and Sensex, mutual funds, SIPs, risk, compounding and tax saving. No jargon, no tips." />
   <meta property="og:image" content="https://shastriwealth.in/logo.png" />
   <meta property="og:url" content="https://shastriwealth.in/learn.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -63,7 +63,7 @@
 <nav id="navbar">
   <div class="container">
     <div class="nav-inner">
-      <a href="index.html#hero" class="nav-brand"><img src="logo.png" alt="Shastri Financial Services" class="nav-logo" /></a>
+      <a href="index.html#hero" class="nav-brand"><img src="logo-nav.webp" alt="Shastri Financial Services" class="nav-logo" width="406" height="138" /></a>
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#offerings">Services</a></li>
@@ -72,9 +72,9 @@
         <li><a href="research.html">Research</a></li>
       </ul>
       <a href="index.html#contact" class="nav-cta">Book a Call</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -130,7 +130,7 @@
       </div>
       <div class="learn-card">
         <span class="learn-badge">Article</span>
-        <h3>Nifty and Sensex: what indices mean</h3>
+        <h3>Sensex vs Nifty: what is the difference?</h3>
         <p>What a stock market index actually is, what the Nifty 50 and Sensex broadly represent, and what a market “up or down” day really means.</p>
         <a href="learn-indices.html" class="article-back" style="margin-top:14px;">Read the article &rarr;</a>
       </div>
@@ -277,7 +277,9 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul class="footer-links">
-          <li><a href="index.html#about">About</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
           <li><a href="index.html#offerings">Services</a></li>
           <li><a href="index.html#contact">Contact</a></li>
           <li><a href="privacy.html">Privacy</a></li>
@@ -329,8 +331,8 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => { const o = mobileMenu.classList.toggle('open'); hamburger.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; });
-  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); document.body.style.overflow=''; }));
+  hamburger.addEventListener('click', () => { const o = mobileMenu.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow=''; }));
 </script>
 </body>
 </html>

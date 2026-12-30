@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Financial Calculators | Shastri Financial Services</title>
-  <meta name="description" content="Free SIP, step-up, lumpsum and goal-planning calculators from Shastri Financial Services, AMFI-registered Mutual Fund Distributor (ARN-346031). Illustrative, educational tools." />
+  <title>SIP, Step-Up, Lumpsum &amp; Goal Calculators | Free</title>
+  <meta name="description" content="Free SIP, step-up SIP, lumpsum and goal calculators in rupees. See what a monthly investment could grow to, or the SIP a goal needs. Illustrative only." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,6 +24,7 @@
     .calc-card-head .section-label { margin-bottom: 6px; }
     .calc-card-head h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); line-height:1.2; }
     .calc-card-head .calc-card-sub { font-size: 0.9rem; color: var(--body); margin-top: 6px; line-height:1.6; }
+    .calc-card-sub a { color: var(--gold); font-weight: 600; }
     .calc-card .sip-controls { gap: 22px; margin-bottom: 30px; }
     .calc-card .sip-result { background: none; border: none; box-shadow: none; padding: 0; }
     .calc-card .sip-result::before { display: none; }
@@ -36,8 +37,8 @@
   <link rel="canonical" href="https://shastriwealth.in/calculators.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Shastri Financial Services" />
-  <meta property="og:title" content="Financial Calculators | Shastri Financial Services" />
-  <meta property="og:description" content="Free SIP, step-up, lumpsum and goal-planning calculators from Shastri Financial Services, AMFI-registered Mutual Fund Distributor (ARN-346031). Illustrative, educational tools." />
+  <meta property="og:title" content="SIP, Step-Up, Lumpsum &amp; Goal Calculators | Free" />
+  <meta property="og:description" content="Free SIP, step-up SIP, lumpsum and goal calculators in rupees. See what a monthly investment could grow to, or the SIP a goal needs. Illustrative only." />
   <meta property="og:image" content="https://shastriwealth.in/logo.png" />
   <meta property="og:url" content="https://shastriwealth.in/calculators.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -61,7 +62,7 @@
 <nav id="navbar">
   <div class="container">
     <div class="nav-inner">
-      <a href="index.html#hero" class="nav-brand"><img src="logo.png" alt="Shastri Financial Services" class="nav-logo" /></a>
+      <a href="index.html#hero" class="nav-brand"><img src="logo-nav.webp" alt="Shastri Financial Services" class="nav-logo" width="406" height="138" /></a>
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#offerings">Services</a></li>
@@ -70,9 +71,9 @@
         <li><a href="research.html">Research</a></li>
       </ul>
       <a href="index.html#contact" class="nav-cta">Book a Call</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -102,7 +103,7 @@
         <div class="calc-card-head">
           <p class="section-label">Grow a SIP</p>
           <h2>SIP Returns Calculator</h2>
-          <p class="calc-card-sub">See how small, disciplined monthly investments compound into wealth over time.</p>
+          <p class="calc-card-sub">See how small, disciplined monthly investments compound into wealth over time. <a href="sip-calculator.html">SIP examples and formula</a></p>
         </div>
         <div class="sip-controls">
           <div class="sip-control-group"><label for="sipAmount">Monthly SIP Amount <span id="sipAmountVal">₹5,000</span></label><input type="range" id="sipAmount" min="500" max="100000" step="500" value="5000" /></div>
@@ -184,7 +185,7 @@
         <div class="calc-card-head">
           <p class="section-label">Increase Yearly</p>
           <h2>Step-Up SIP Calculator</h2>
-          <p class="calc-card-sub">Raise your SIP a little each year as your income grows, and see how much more it builds.</p>
+          <p class="calc-card-sub">Raise your SIP a little each year as your income grows, and see how much more it builds. <a href="step-up-sip-calculator.html">Step-up examples</a></p>
         </div>
         <div class="sip-controls">
           <div class="sip-control-group"><label for="suAmount">Starting Monthly SIP <span id="suAmountVal">₹5,000</span></label><input type="range" id="suAmount" min="500" max="100000" step="500" value="5000" /></div>
@@ -290,7 +291,9 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul class="footer-links">
-          <li><a href="index.html#about">About</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
           <li><a href="index.html#offerings">Services</a></li>
           <li><a href="index.html#contact">Contact</a></li>
           <li><a href="privacy.html">Privacy</a></li>
@@ -347,13 +350,13 @@
   const mobileMenu = document.getElementById('mobileMenu');
   hamburger.addEventListener('click', () => {
     const open = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open); hamburger.setAttribute('aria-expanded', open);
     document.body.style.overflow = open ? 'hidden' : '';
   });
   document.querySelectorAll('.mobile-link').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
-      hamburger.classList.remove('open');
+      hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     });
   });

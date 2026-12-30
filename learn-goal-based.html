@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goal-based investing: matching your money to what matters | Shastri Financial Services</title>
+  <title>Goal-Based Investing: Match Money to What Matters</title>
   <meta name="description" content="Why tying each investment to a real goal and timeline brings clarity, motivation and calm during market falls." />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://shastriwealth.in/learn-goal-based.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Shastri Financial Services" />
-  <meta property="og:title" content="Goal-based investing: matching your money to what matters | Shastri Financial Services" />
+  <meta property="og:title" content="Goal-Based Investing: Match Money to What Matters" />
   <meta property="og:description" content="Why tying each investment to a real goal and timeline brings clarity, motivation and calm during market falls." />
   <meta property="og:image" content="https://shastriwealth.in/logo.png" />
   <meta property="og:url" content="https://shastriwealth.in/learn-goal-based.html" />
@@ -31,7 +31,9 @@
   "dateModified": "2026-10-11",
   "author": {
     "@type": "Person",
-    "name": "Tilak Chandra Shastri"
+    "@id": "https://shastriwealth.in/about.html#tilak",
+    "name": "Tilak Chandra Shastri",
+    "url": "https://shastriwealth.in/about.html"
   },
   "publisher": {
     "@type": "Organization",
@@ -52,7 +54,7 @@
 <nav id="navbar">
   <div class="container">
     <div class="nav-inner">
-      <a href="index.html#hero" class="nav-brand"><img src="logo.png" alt="Shastri Financial Services" class="nav-logo" /></a>
+      <a href="index.html#hero" class="nav-brand"><img src="logo-nav.webp" alt="Shastri Financial Services" class="nav-logo" width="406" height="138" /></a>
       <ul class="nav-links">
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#offerings">Services</a></li>
@@ -61,9 +63,9 @@
         <li><a href="research.html">Research</a></li>
       </ul>
       <a href="index.html#contact" class="nav-cta">Book a Call</a>
-      <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -81,7 +83,7 @@
   <div class="container">
     <p class="section-label">Insights &middot; Learn</p>
     <h1>Goal-based investing: matching your money to what matters</h1>
-    <p class="article-byline">By <strong>Tilak Chandra Shastri</strong> &middot; AMFI-registered Mutual Fund Distributor &middot; Updated October 2026</p>
+    <p class="article-byline">By <a href="about.html"><strong>Tilak Chandra Shastri</strong></a> &middot; AMFI-registered Mutual Fund Distributor &middot; Updated October 2026</p>
   </div>
 </section>
 
@@ -110,6 +112,7 @@
         <div class="article-related">
           <h3>Continue learning</h3>
           <ul>
+            <li><a href="calculators.html">Goal planner: the monthly SIP your goal needs</a></li>
             <li><a href="learn-first-sip.html">How to start your first SIP: a simple step-by-step</a></li>
             <li><a href="learn-save-first.html">Why saving comes before investing</a></li>
             <li><a href="learn-equity-vs-debt.html">Equity vs debt: the two building blocks of investing</a></li>
@@ -149,7 +152,9 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul class="footer-links">
-          <li><a href="index.html#about">About</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sip-calculator.html">SIP Calculator</a></li>
+          <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
           <li><a href="index.html#offerings">Services</a></li>
           <li><a href="index.html#contact">Contact</a></li>
           <li><a href="privacy.html">Privacy</a></li>
@@ -201,8 +206,8 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => { const o = mobileMenu.classList.toggle('open'); hamburger.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; });
-  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); document.body.style.overflow=''; }));
+  hamburger.addEventListener('click', () => { const o = mobileMenu.classList.toggle('open'); hamburger.classList.toggle('open', o); hamburger.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false'); document.body.style.overflow=''; }));
 </script>
 </body>
 </html>
